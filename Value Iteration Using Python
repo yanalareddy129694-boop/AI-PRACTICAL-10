@@ -1,0 +1,43 @@
+
+# Value Iteration in Grid World
+
+rows, cols = 3, 3
+goal = (2, 2)
+obstacle = (1, 1)
+
+gamma = 0.9
+V = [[0 for _ in range(cols)] for _ in range(rows)]
+
+actions = [(0,1), (1,0), (0,-1), (-1,0)]
+
+while True:
+    delta = 0
+
+    for r in range(rows):
+        for c in range(cols):
+
+            if (r,c) == goal or (r,c) == obstacle:
+                continue
+
+            best = -999
+
+            for dr, dc in actions:
+                nr, nc = r+dr, c+dc
+
+                if (0 <= nr < rows and
+                    0 <= nc < cols and
+                    (nr,nc) != obstacle):
+
+                    reward = 10 if (nr,nc) == goal else -1
+                    value = reward + gamma * V[nr][nc]
+                    best = max(best, value)
+
+            delta = max(delta, abs(V[r][c]-best))
+            V[r][c] = best
+
+    if delta < 0.001:
+        break
+
+print("State Values:")
+for row in V:
+    print(row)
